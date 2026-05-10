@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SF Pro via system font stack — renders SF Pro on Apple/macOS, falls back gracefully */
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    'Helvetica Neue', Arial, sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Light theme (default — daytime) */
+:root,
+:root[data-theme='light'] {
+  --bg-base:        #ffffff;
+  --bg-surface:     #f5f5f5;
+  --bg-surface-2:   #efefef;
+  --border:         rgba(0, 0, 0, 0.08);
+  --text-primary:   #1a1a1a;
+  --text-secondary: #666660;
+  --text-muted:     #aaaaaa;
+  --accent-blue:    #1a6cc8;
+  --accent-amber:   #c07010;
+  --accent-green:   #2a8a30;
+  --accent-red:     #c83030;
+  --alert-bg:       rgba(200, 100, 20, 0.08);
+  --alert-border:   rgba(200, 100, 20, 0.3);
+  --alert-text:     #a05010;
+}
+
+/* Dark theme — after sunset */
+:root[data-theme='dark'] {
+  --bg-base:        #0f1117;
+  --bg-surface:     rgba(255, 255, 255, 0.05);
+  --bg-surface-2:   rgba(255, 255, 255, 0.08);
+  --border:         rgba(255, 255, 255, 0.09);
+  --text-primary:   #e8e8ea;
+  --text-secondary: #888890;
+  --text-muted:     #505058;
+  --accent-blue:    #6aadf5;
+  --accent-amber:   #f0a855;
+  --accent-green:   #7bc87a;
+  --accent-red:     #f07070;
+  --alert-bg:       rgba(239, 122, 39, 0.15);
+  --alert-border:   rgba(239, 122, 39, 0.35);
+  --alert-text:     #f0a060;
+}
+
+/* Smooth theme transition — root background only to avoid mass repaints */
+:root {
+  transition: background-color 90s linear, color 90s linear;
+}
+
+html, body, #root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-base);
+}
+
+/* Colon blink for clock */
+@keyframes blink {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.15; }
+}
+
+/* Gentle ambient float for weather icon */
+@keyframes weather-float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+* {
+  box-sizing: border-box;
+}
