@@ -73,10 +73,10 @@ export function WeatherCard({ weather, stale }: Props) {
           {/* Temperature */}
           <div style={{
             fontSize: 92,
-            fontWeight: 200,
+            fontWeight: 700,
             color: pri,
             lineHeight: 0.9,
-            letterSpacing: '-5px',
+            letterSpacing: '-3px',
             fontVariantNumeric: 'tabular-nums',
           }}>
             {weather ? `${Math.round(weather.current.temperature)}°` : '—'}

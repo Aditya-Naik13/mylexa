@@ -10,7 +10,7 @@ export function FeelsLikeWidget({ weather }: Props) {
   const lo = weather ? Math.round(weather.daily.temperatureMin) : null;
   const hi = weather ? Math.round(weather.daily.temperatureMax) : null;
 
-  const numColor = 'var(--text-secondary)';
+  const numColor = 'var(--text-primary)';
 
   const feelsPos  = (feels  !== null && lo !== null && hi !== null && hi > lo)
     ? Math.min(Math.max((feels  - lo) / (hi - lo), 0), 1) : 0.5;

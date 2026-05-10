@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { getTheme } from '../lib/sunTimes';
+// import { getTheme } from '../lib/sunTimes';
 import { POLL_INTERVALS } from '../config/constants';
 
 export function useTheme(sunrise: string | undefined, sunset: string | undefined) {
@@ -9,7 +9,8 @@ export function useTheme(sunrise: string | undefined, sunset: string | undefined
         document.documentElement.setAttribute('data-theme', 'light');
         return;
       }
-      const theme = getTheme(new Date(), new Date(sunrise), new Date(sunset));
+      // const theme = getTheme(new Date(), new Date(sunrise), new Date(sunset));
+      const theme = 'dark';
       document.documentElement.setAttribute('data-theme', theme);
     }
 

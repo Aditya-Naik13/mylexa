@@ -32,13 +32,13 @@ export function ClockWidget() {
         <div style={{ display: 'flex', alignItems: 'flex-start', lineHeight: 1 }}>
           <span style={{
             fontSize: 96,
-            fontWeight: 200,
-            letterSpacing: '-5px',
+            fontWeight: 700,
+            letterSpacing: '-3px',
             color: 'var(--text-primary)',
             fontVariantNumeric: 'tabular-nums',
           }}>
             {hour}
-            <span style={{ opacity: 0.4, animation: 'blink 2s step-start infinite' }}>:</span>
+            <span style={{ animation: 'blink 2s ease-in-out infinite', position: 'relative', bottom: 6 }}>:</span>
             {mm}
           </span>
           <span style={{

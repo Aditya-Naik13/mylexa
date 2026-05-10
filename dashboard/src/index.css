@@ -4,7 +4,7 @@
 
 /* SF Pro via system font stack — renders SF Pro on Apple/macOS, falls back gracefully */
 :root {
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display',
     'Helvetica Neue', Arial, sans-serif;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
@@ -62,10 +62,10 @@ html, body, #root {
   background: var(--bg-base);
 }
 
-/* Colon blink for clock */
+/* Colon pulse for clock */
 @keyframes blink {
-  0%, 100% { opacity: 0.4; }
-  50%       { opacity: 0.15; }
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
 }
 
 /* Gentle ambient float for weather icon */
