@@ -24,7 +24,7 @@ export function FeelsLikeWidget({ weather }: Props) {
 
   return (
     <Card style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+      <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>
         Feels Like
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>

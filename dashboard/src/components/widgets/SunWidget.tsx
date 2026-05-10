@@ -19,7 +19,7 @@ export function SunWidget({ weather }: Props) {
 
   return (
     <Card style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+      <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>
         Sun
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>

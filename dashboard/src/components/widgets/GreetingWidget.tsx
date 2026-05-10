@@ -13,7 +13,7 @@ export function GreetingWidget() {
     <div style={{
       fontSize: 17,
       fontWeight: 400,
-      color: 'var(--text-muted)',
+      color: 'var(--text-primary)',
       letterSpacing: '0.01em',
     }}>
       {greeting(now.getHours())}

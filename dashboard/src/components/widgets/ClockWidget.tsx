@@ -58,13 +58,13 @@ export function ClockWidget() {
 
         {/* Secondary — Goa */}
         <div style={{ paddingBottom: 8, marginLeft: 32 }}>
-          <div style={{ fontSize: 11, color: 'var(--text-muted)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 3 }}>
+          <div style={{ fontSize: 11, color: 'var(--text-primary)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 3 }}>
             Goa
           </div>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 4 }}>
             <span style={{
               fontSize: 40,
-              fontWeight: 200,
+              fontWeight: 700,
               letterSpacing: '-2px',
               color: 'var(--text-secondary)',
               fontVariantNumeric: 'tabular-nums',

@@ -9,7 +9,7 @@ export function ForecastCard({ weather }: Props) {
 
   return (
     <Card style={{ padding: '10px 14px' }}>
-      <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 8 }}>
+      <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--text-secondary)', marginBottom: 8 }}>
         5-Day Forecast
       </div>
       <div style={{ display: 'flex', gap: 0 }}>

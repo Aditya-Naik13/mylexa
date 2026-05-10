@@ -38,7 +38,7 @@ export function NewsCard({ headlines, stale }: Props) {
 
   return (
     <Card style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', height: '100%' }}>
-      <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 10 }}>
+      <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--text-secondary)', marginBottom: 10 }}>
         News {stale && <StaleDot />}
       </div>
 
@@ -91,7 +91,7 @@ export function NewsCard({ headlines, stale }: Props) {
       {/* Static feed of remaining stories */}
       {feed.length > 0 && (
         <>
-          <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: 6, flexShrink: 0 }}>
+          <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--text-secondary)', marginBottom: 6, flexShrink: 0 }}>
             More
           </div>
           <div style={{ flex: 1, overflowY: 'auto', minHeight: 0 }}>
