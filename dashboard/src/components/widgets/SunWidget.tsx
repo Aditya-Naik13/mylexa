@@ -18,7 +18,7 @@ export function SunWidget({ weather }: Props) {
   const dayLen = weather ? `${dayH}h ${dayM}m` : '—';
 
   return (
-    <Card style={{ height: 'auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <Card style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
         Sun
       </div>

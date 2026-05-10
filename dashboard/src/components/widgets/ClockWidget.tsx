@@ -1,6 +1,5 @@
 import { useClock } from '../../hooks/useClock';
 import { formatDate } from '../../lib/formatters';
-import { LOCATION } from '../../config/location';
 
 function getGoaTime(now: Date): { hour: number; mm: string; ampm: string } {
   const goaStr = now.toLocaleTimeString('en-US', {
@@ -80,12 +79,9 @@ export function ClockWidget() {
         </div>
       </div>
 
-      {/* Date + city */}
+      {/* Date */}
       <div style={{ fontSize: 15, color: 'var(--text-secondary)', fontWeight: 400, letterSpacing: '0.01em', marginTop: 6 }}>
         {formatDate(now)}
-      </div>
-      <div style={{ fontSize: 12, color: 'var(--text-muted)', fontWeight: 400, marginTop: 2, letterSpacing: '0.02em' }}>
-        {LOCATION.city}
       </div>
     </div>
   );

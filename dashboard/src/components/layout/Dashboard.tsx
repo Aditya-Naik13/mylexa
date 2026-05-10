@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ClockWidget } from '../widgets/ClockWidget';
 import { GreetingWidget } from '../widgets/GreetingWidget';
-import { AlertBanner } from '../widgets/AlertBanner';
+import { AlertPill } from '../widgets/AlertPill';
 import { WeatherCard } from '../widgets/WeatherCard';
 import { UVWidget } from '../widgets/UVWidget';
 import { AQWidget } from '../widgets/AQWidget';
@@ -14,7 +14,6 @@ import { useAlerts } from '../../hooks/useAlerts';
 import { useNews } from '../../hooks/useNews';
 import { useTheme } from '../../hooks/useTheme';
 import { evaluateAlerts, isDismissedToday } from '../../lib/alerts';
-import type { Alert } from '../../types/alerts';
 
 export function Dashboard() {
   const { weather, airQuality, stale: weatherStale, refetch: refetchWeather } = useWeather();
@@ -24,9 +23,9 @@ export function Dashboard() {
   useTheme(weather?.daily.sunrise, weather?.daily.sunset);
 
   const [dismissedAlert, setDismissedAlert] = useState(() => isDismissedToday());
-  const activeAlert: Alert | null = !dismissedAlert && weather
+  const activeAlerts = !dismissedAlert && weather
     ? evaluateAlerts(weather, nwsAlerts)
-    : null;
+    : [];
 
   useEffect(() => {
     function onVisible() {
@@ -66,8 +65,24 @@ export function Dashboard() {
         <div style={{ flex: 2, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 4, paddingLeft: 28 }}>
           <GreetingWidget />
           <ClockWidget />
+          {activeAlerts.length > 0 && (
+            <AlertPill alerts={activeAlerts} onDismiss={() => setDismissedAlert(true)} />
+          )}
         </div>
-        <div style={{ flex: 3, minHeight: 0 }}>
+        <div style={{ flex: 3, minHeight: 0, position: 'relative' }}>
+          <img
+            src="/lechat.gif"
+            alt=""
+            style={{
+              position: 'absolute',
+              top: -82,
+              right: 14,
+              height: 128,
+              width: 'auto',
+              zIndex: 10,
+              pointerEvents: 'none',
+            }}
+          />
           <NewsCard headlines={headlines} stale={newsStale} />
         </div>
       </div>
@@ -75,17 +90,12 @@ export function Dashboard() {
       {/* ── Right column ── */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, minHeight: 0, overflow: 'hidden' }}>
 
-        {/* Optional alert */}
-        {activeAlert && (
-          <AlertBanner alert={activeAlert} onDismiss={() => setDismissedAlert(true)} />
-        )}
-
         {/* Weather card — fills remaining space */}
         <div style={{ flex: 1, minHeight: 0 }}>
           <WeatherCard weather={weather} stale={weatherStale} />
         </div>
 
-        {/* Detail widgets — 2 flat rows of 2, sized to content */}
+        {/* Detail widgets — 2 flat rows of 2 */}
         <div style={{ display: 'flex', gap: 10, flexShrink: 0 }}>
           <div style={{ flex: 1 }}><UVWidget weather={weather} /></div>
           <div style={{ flex: 1 }}><AQWidget airQuality={airQuality} stale={weatherStale} /></div>

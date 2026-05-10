@@ -3,69 +3,110 @@ import type { WeatherData } from '../types/weather';
 import { RAIN_THRESHOLD, UV_HIGH_THRESHOLD, HEAT_THRESHOLD, COLD_THRESHOLD } from '../config/constants';
 import { formatHour } from './formatters';
 
-function findFirstHourAboveThreshold(probs: number[], times: string[], threshold: number): string {
+function firstHourAbove(probs: number[], times: string[], threshold: number): string | null {
   const idx = probs.findIndex(p => p >= threshold);
-  return idx >= 0 ? times[idx] : times[0];
+  return idx >= 0 ? formatHour(times[idx]) : null;
 }
 
-function findUVPeakHour(uvIndex: number[], times: string[]): string {
-  const max = Math.max(...uvIndex);
-  const idx = uvIndex.indexOf(max);
-  return idx >= 0 ? times[idx] : times[0];
+function uvPeakHour(uvIndex: number[], times: string[]): string {
+  const idx = uvIndex.indexOf(Math.max(...uvIndex));
+  return formatHour(times[idx >= 0 ? idx : 0]);
 }
 
-export function evaluateAlerts(weather: WeatherData, nwsAlerts: NWSAlert[]): Alert | null {
+function hasStormToday(codes: number[]): boolean {
+  return codes.some(c => c >= 95);
+}
+
+function hasSnowToday(codes: number[]): boolean {
+  return codes.some(c => (c >= 71 && c <= 77) || c === 85 || c === 86);
+}
+
+export function evaluateAlerts(weather: WeatherData, nwsAlerts: NWSAlert[]): Alert[] {
+  const alerts: Alert[] = [];
+
+  // Official NWS alerts take priority
   if (nwsAlerts.length > 0) {
-    return { type: 'official', severity: 'critical', message: nwsAlerts[0].headline };
+    alerts.push({
+      type: 'official',
+      severity: 'critical',
+      icon: '⚠️',
+      message: nwsAlerts[0].headline,
+    });
+    return alerts;
   }
 
+  // Storm
+  if (hasStormToday(weather.hourly.weatherCode)) {
+    alerts.push({
+      type: 'storm',
+      severity: 'critical',
+      icon: '⛈',
+      message: 'Thunderstorm expected today — stay indoors if possible',
+    });
+  }
+
+  // Snow
+  if (hasSnowToday(weather.hourly.weatherCode)) {
+    alerts.push({
+      type: 'snow',
+      severity: 'warning',
+      icon: '🌨',
+      message: 'Snow expected today — dress warmly and drive carefully',
+    });
+  }
+
+  // Rain
   const maxRain = Math.max(...weather.hourly.precipitationProbability);
   if (maxRain >= RAIN_THRESHOLD) {
-    const rainTime = findFirstHourAboveThreshold(
-      weather.hourly.precipitationProbability,
-      weather.hourly.time,
-      RAIN_THRESHOLD,
-    );
-    return {
+    const at = firstHourAbove(weather.hourly.precipitationProbability, weather.hourly.time, RAIN_THRESHOLD);
+    alerts.push({
       type: 'rain',
       severity: 'warning',
-      message: `Rain expected from ${formatHour(rainTime)} · ${maxRain}% chance · bring an umbrella`,
-    };
+      icon: '🌧',
+      message: at
+        ? `Rain expected from ${at} · ${maxRain}% chance · bring an umbrella`
+        : `Rain likely today · ${maxRain}% chance`,
+    });
   }
 
+  // High UV
   if (weather.daily.uvIndexMax >= UV_HIGH_THRESHOLD) {
-    const peakTime = findUVPeakHour(weather.hourly.uvIndex, weather.hourly.time);
-    return {
+    const peak = uvPeakHour(weather.hourly.uvIndex, weather.hourly.time);
+    alerts.push({
       type: 'uv',
       severity: 'warning',
-      message: `UV index peaks at ${weather.daily.uvIndexMax} around ${formatHour(peakTime)} · apply sunscreen`,
-    };
+      icon: '☀️',
+      message: `UV index ${weather.daily.uvIndexMax} peaking around ${peak} · apply sunscreen`,
+    });
   }
 
+  // Heat
   if (weather.daily.temperatureMax >= HEAT_THRESHOLD) {
-    return {
+    alerts.push({
       type: 'heat',
       severity: 'warning',
-      message: `High of ${Math.round(weather.daily.temperatureMax)}°C today · stay hydrated`,
-    };
+      icon: '🌡',
+      message: `High of ${Math.round(weather.daily.temperatureMax)}° today · stay hydrated`,
+    });
   }
 
+  // Cold
   if (weather.daily.temperatureMin <= COLD_THRESHOLD) {
-    return {
+    alerts.push({
       type: 'cold',
       severity: 'info',
-      message: `Below freezing tonight · ${Math.round(weather.daily.temperatureMin)}°C expected`,
-    };
+      icon: '🧊',
+      message: `Below freezing tonight · ${Math.round(weather.daily.temperatureMin)}° expected`,
+    });
   }
 
-  return null;
+  return alerts;
 }
 
 const DISMISS_KEY = 'alert_dismissed_date';
 
 export function isDismissedToday(): boolean {
-  const stored = localStorage.getItem(DISMISS_KEY);
-  return stored === new Date().toDateString();
+  return localStorage.getItem(DISMISS_KEY) === new Date().toDateString();
 }
 
 export function dismissAlert(): void {
