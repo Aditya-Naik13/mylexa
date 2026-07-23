@@ -2,35 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
-/* SF Pro via system font stack — renders SF Pro on Apple/macOS, falls back gracefully */
 :root {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display',
-    'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Light theme (default — daytime) */
-:root,
-:root[data-theme='light'] {
-  --bg-base:        #ffffff;
-  --bg-surface:     #f5f5f5;
-  --bg-surface-2:   #efefef;
-  --border:         rgba(0, 0, 0, 0.08);
-  --text-primary:   #1a1a1a;
-  --text-secondary: #666660;
-  --text-muted:     #aaaaaa;
-  --accent-blue:    #1a6cc8;
-  --accent-amber:   #c07010;
-  --accent-green:   #2a8a30;
-  --accent-red:     #c83030;
-  --alert-bg:       rgba(200, 100, 20, 0.08);
-  --alert-border:   rgba(200, 100, 20, 0.3);
-  --alert-text:     #a05010;
+body {
+  text-transform: lowercase;
 }
 
-/* Dark theme — after sunset */
+/* Dark is the only look now — glass cards float over a photo of unknown
+   brightness, so legibility can't depend on time-of-day theming anymore. */
+:root,
 :root[data-theme='dark'] {
   --bg-base:        #0f1117;
   --bg-surface:     rgba(255, 255, 255, 0.05);
@@ -43,9 +28,6 @@
   --accent-amber:   #f0a855;
   --accent-green:   #7bc87a;
   --accent-red:     #f07070;
-  --alert-bg:       rgba(239, 122, 39, 0.15);
-  --alert-border:   rgba(239, 122, 39, 0.35);
-  --alert-text:     #f0a060;
 }
 
 /* Smooth theme transition — root background only to avoid mass repaints */
@@ -68,10 +50,11 @@ html, body, #root {
   50%       { opacity: 0; }
 }
 
-/* Gentle ambient float for weather icon */
-@keyframes weather-float {
-  0%, 100% { transform: translateY(0px); }
-  50%       { transform: translateY(-6px); }
+/* One-shot Ken Burns zoom for the photo background — runs once per photo,
+   never loops, so it stays within the hardware's animation budget. */
+@keyframes photo-zoom {
+  from { transform: scale(1); }
+  to   { transform: scale(var(--photo-zoom-scale, 1.06)); }
 }
 
 * {

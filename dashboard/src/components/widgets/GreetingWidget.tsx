@@ -11,10 +11,11 @@ export function GreetingWidget() {
   const now = useClock();
   return (
     <div style={{
-      fontSize: 17,
-      fontWeight: 400,
-      color: 'var(--text-primary)',
-      letterSpacing: '0.01em',
+      fontSize: 12,
+      fontWeight: 500,
+      color: 'rgba(255,255,255,0.6)',
+      letterSpacing: '-0.2px',
+      marginBottom: 10,
     }}>
       {greeting(now.getHours())}
     </div>
