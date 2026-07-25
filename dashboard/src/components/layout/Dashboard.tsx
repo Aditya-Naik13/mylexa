@@ -41,7 +41,7 @@ export function Dashboard() {
         display: 'flex',
         flexDirection: 'column',
         gap: 16,
-        width: 320,
+        width: 460,
         zIndex: 10,
       }}>
         <GlassCard>

@@ -22,22 +22,22 @@ export function ClockWidget() {
     <div>
       <div style={{ display: 'flex', alignItems: 'flex-start', lineHeight: 1 }}>
         <span style={{
-          fontSize: 64,
+          fontSize: 136,
           fontWeight: 700,
-          letterSpacing: '-3px',
+          letterSpacing: '-6px',
           color: '#fff',
           fontVariantNumeric: 'tabular-nums',
         }}>
           {hour}
-          <span style={{ animation: 'blink 2s ease-in-out infinite', position: 'relative', bottom: 4 }}>:</span>
+          <span style={{ animation: 'blink 2s ease-in-out infinite', position: 'relative', bottom: 10 }}>:</span>
           {mm}
         </span>
         <span style={{
-          fontSize: 14,
+          fontSize: 20,
           fontWeight: 400,
           color: 'rgba(255,255,255,0.6)',
-          paddingTop: 12,
-          paddingLeft: 5,
+          paddingTop: 26,
+          paddingLeft: 8,
           letterSpacing: '-0.5px',
         }}>
           {ampm}
